@@ -1,0 +1,94 @@
+{
+  "name": "typedrows",
+  "version": "1.0.0",
+  "description": "CSV and Excel importer for web apps. Files are parsed, mapped and validated in the browser and never uploaded.",
+  "keywords": [
+    "csv",
+    "excel",
+    "xlsx",
+    "importer",
+    "import",
+    "spreadsheet",
+    "react",
+    "vue",
+    "svelte",
+    "nextjs",
+    "web-component",
+    "wasm"
+  ],
+  "homepage": "https://typedrows.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/orja12/typedrows-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/orja12/typedrows-js/issues"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./next": {
+      "types": "./dist/next.d.ts",
+      "default": "./dist/next.js"
+    },
+    "./vue": {
+      "types": "./dist/vue.d.ts",
+      "default": "./dist/vue.js"
+    },
+    "./svelte": {
+      "types": "./dist/svelte.d.ts",
+      "svelte": "./dist/svelte.js",
+      "default": "./dist/svelte.js"
+    },
+    "./Importer.svelte": {
+      "svelte": "./dist/Importer.svelte",
+      "default": "./dist/Importer.svelte"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/finish.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "peerDependencies": {
+    "react": ">=17",
+    "svelte": ">=4",
+    "vue": ">=3.2"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "svelte": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.3.1",
+    "svelte": "^5.0.0",
+    "typescript": "^5.6.0",
+    "vue": "^3.5.0"
+  }
+}
