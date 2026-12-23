@@ -2,14 +2,15 @@ name: publish
 
 # Stages a release on npm. Nothing is public until a maintainer approves it
 # with 2FA under "Staged Packages" on npmjs.com.
-# Runs on a version tag (git tag v1.0.0 && git push --tags), or by hand for an existing tag.
+# Runs on a version tag (git tag v1.0.1 && git push --tags), or by hand on main
+# with the version typed in. A version that is already on npm is skipped.
 on:
   push:
     tags: ['v*']
   workflow_dispatch:
     inputs:
-      tag:
-        description: Existing version tag to stage, for example v1.0.0
+      version:
+        description: Version in package.json to stage, for example 1.0.1
         required: true
 
 permissions:
@@ -20,24 +21,26 @@ jobs:
   npm:
     runs-on: ubuntu-latest
     env:
-      TAG: ${{ inputs.tag || github.ref_name }}
+      WANTED: ${{ inputs.version || github.ref_name }}
     steps:
       - uses: actions/checkout@v7
-        with:
-          ref: refs/tags/${{ inputs.tag || github.ref_name }}
       - uses: actions/setup-node@v7
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
       - run: npm ci
       - run: npm test
-      - name: Tag must match package.json
-        run: test "v$(node -p "require('./package.json').version")" = "$TAG"
+      - name: Requested version must match package.json
+        run: test "$(node -p "require('./package.json').version")" = "${WANTED#v}"
       - name: npm with staged publishing
         run: npm install -g npm@12.2.3
-      - run: git rev-parse HEAD && npm whoami
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-      - run: npm stage publish --provenance --access public
+      - name: Stage on npm
+        run: |
+          spec="$(node -p "const p=require('./package.json'); p.name+'@'+p.version")"
+          if [ -n "$(npm view "$spec" version 2>/dev/null)" ]; then
+            echo "$spec is already on npm; nothing to stage."
+            exit 0
+          fi
+          npm stage publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
