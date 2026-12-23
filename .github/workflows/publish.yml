@@ -1,9 +1,16 @@
 name: publish
 
-# Publishes to npm when a version tag is pushed: git tag v1.0.0 && git push --tags
+# Stages a release on npm. Nothing is public until a maintainer approves it
+# with 2FA under "Staged Packages" on npmjs.com.
+# Runs on a version tag (git tag v1.0.0 && git push --tags), or by hand for an existing tag.
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag to stage, for example v1.0.0
+        required: true
 
 permissions:
   contents: read
@@ -12,8 +19,12 @@ permissions:
 jobs:
   npm:
     runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -21,7 +32,12 @@ jobs:
       - run: npm ci
       - run: npm test
       - name: Tag must match package.json
-        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
-      - run: npm publish --provenance --access public
+        run: test "v$(node -p "require('./package.json').version")" = "$TAG"
+      - name: npm with staged publishing
+        run: npm install -g npm@12.2.3
+      - run: git rev-parse HEAD && npm whoami
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - run: npm stage publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
