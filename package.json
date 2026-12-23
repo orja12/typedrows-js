@@ -1,6 +1,6 @@
 {
-  "name": "typedrows",
-  "version": "1.0.0",
+  "name": "typedrows-importer",
+  "version": "1.0.1",
   "description": "CSV and Excel importer for web apps. Files are parsed, mapped and validated in the browser and never uploaded.",
   "keywords": [
     "csv",

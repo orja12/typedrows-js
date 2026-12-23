@@ -1,4 +1,4 @@
-# typedrows
+# typedrows-importer
 
 A CSV and Excel importer for web apps. Your user drops a file, matches its
 columns to your fields, fixes what is wrong in a spreadsheet-like grid, and
@@ -22,7 +22,7 @@ somebody else's server.
 ## Install
 
 ```
-npm install typedrows
+npm install typedrows-importer
 ```
 
 This package is small: types, wrappers and a loader. The importer itself is
@@ -32,7 +32,7 @@ files from your own origin, see [self-hosting](https://typedrows.com/docs#self-h
 ## React
 
 ```tsx
-import { Importer } from 'typedrows/react';
+import { Importer } from 'typedrows-importer/react';
 
 const schema = {
   fields: [
@@ -58,14 +58,14 @@ export function ImportContacts() {
 The same component, from an entry that is already marked as a Client Component:
 
 ```tsx
-import { Importer } from 'typedrows/next';
+import { Importer } from 'typedrows-importer/next';
 ```
 
 ## Vue
 
 ```vue
 <script setup>
-import { Importer } from 'typedrows/vue';
+import { Importer } from 'typedrows-importer/vue';
 const schema = { fields: [{ key: 'email', type: 'email', required: true }] };
 </script>
 
@@ -78,19 +78,19 @@ const schema = { fields: [{ key: 'email', type: 'email', required: true }] };
 
 ```svelte
 <script>
-  import Importer from 'typedrows/Importer.svelte';
+  import Importer from 'typedrows-importer/Importer.svelte';
   const schema = { fields: [{ key: 'email', type: 'email', required: true }] };
 </script>
 
 <Importer {schema} style="height: 560px" on:complete={(e) => save(e.detail.rows)} />
 ```
 
-Or as an action: `<div use:importer={{ schema, onComplete }} />` from `typedrows/svelte`.
+Or as an action: `<div use:importer={{ schema, onComplete }} />` from `typedrows-importer/svelte`.
 
 ## Plain JavaScript
 
 ```js
-import { mount } from 'typedrows';
+import { mount } from 'typedrows-importer';
 
 const importer = mount('#import', {
   schema: { fields: [{ key: 'email', type: 'email', required: true }] },
@@ -110,7 +110,7 @@ Without a build step, use the element directly:
 The same engine with no interface, for when you draw your own:
 
 ```ts
-import { createEngine } from 'typedrows';
+import { createEngine } from 'typedrows-importer';
 
 const engine = await createEngine();
 await engine.load(file);
@@ -122,7 +122,7 @@ const { rows } = await engine.result();            // typed rows
 engine.dispose();
 ```
 
-`useImporterEngine()` in `typedrows/react` and `typedrows/vue` returns the
+`useImporterEngine()` in `typedrows-importer/react` and `typedrows-importer/vue` returns the
 engine once it is ready and disposes it on unmount.
 
 ## Options
